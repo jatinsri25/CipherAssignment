@@ -1,0 +1,180 @@
+@use './variables' as v;
+@use './mixins' as m;
+
+// ── Auth Page (Login / Signup) ──
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: v.$color-bg-deep;
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, rgba(34, 211, 238, 0.1) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 90%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+    background-attachment: fixed;
+
+    &__container {
+        width: min(100%, 420px);
+        animation: rise-in 400ms ease both;
+    }
+
+    &__card {
+        @include m.panel;
+        padding: 2rem 1.5rem;
+
+        @include m.respond-up(v.$bp-sm) {
+            padding: 2.5rem 2rem;
+        }
+    }
+
+    &__logo {
+        text-align: center;
+        margin-bottom: 1.8rem;
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            @include m.text-gradient;
+            margin-bottom: 0.35rem;
+        }
+
+        p {
+            color: v.$color-muted;
+            font-size: 0.85rem;
+        }
+    }
+
+    &__tabs {
+        display: flex;
+        background: rgba(15, 19, 34, 0.6);
+        border-radius: v.$radius-sm;
+        padding: 3px;
+        margin-bottom: 1.5rem;
+    }
+
+    &__tab {
+        flex: 1;
+        @include m.touch-target;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        background: transparent;
+        color: v.$color-muted;
+        transition: all v.$transition-fast;
+
+        &--active {
+            background: v.$gradient-brand;
+            color: white;
+            box-shadow: 0 2px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        &:hover:not(&--active) {
+            color: v.$color-ink-secondary;
+        }
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    &__field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+
+    &__label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: v.$color-ink-secondary;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+
+    &__input {
+        @include m.touch-target;
+        background: rgba(15, 19, 34, 0.7);
+        border: 1px solid v.$color-border;
+        border-radius: v.$radius-sm;
+        padding: 0.65rem 0.85rem;
+        font-size: 0.92rem;
+        color: v.$color-ink;
+        transition: all v.$transition-fast;
+        outline: none;
+
+        &::placeholder {
+            color: v.$color-muted;
+        }
+
+        &:focus {
+            border-color: v.$color-brand;
+            box-shadow: 0 0 0 3px v.$color-brand-glow;
+        }
+
+        &:hover:not(:focus) {
+            border-color: v.$color-border-hover;
+        }
+    }
+
+    &__submit {
+        @include m.touch-target;
+        border: none;
+        border-radius: v.$radius-sm;
+        padding: 0.7rem;
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        background: v.$gradient-brand;
+        color: white;
+        margin-top: 0.5rem;
+        transition: all v.$transition-fast;
+
+        &:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    }
+
+    &__error {
+        color: v.$color-danger;
+        font-size: 0.82rem;
+        font-weight: 500;
+        text-align: center;
+        padding: 0.5rem;
+        background: rgba(239, 68, 68, 0.08);
+        border-radius: v.$radius-sm;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        animation: rise-in 200ms ease both;
+    }
+
+    &__footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: v.$color-muted;
+        font-size: 0.82rem;
+
+        a {
+            color: v.$color-brand-light;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color v.$transition-fast;
+
+            &:hover {
+                color: white;
+            }
+        }
+    }
+}

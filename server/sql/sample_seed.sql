@@ -1,0 +1,9 @@
+-- This file is kept as a reference for the PostgreSQL table structures.
+-- Tables are now dynamically created per-assignment using schema-based sandboxing.
+-- Assignment data (questions, metadata, sample data) is stored in MongoDB.
+--
+-- Each assignment gets its own PostgreSQL schema: workspace_<assignmentId>
+-- Tables and rows are seeded from MongoDB assignment.sampleTables on first query.
+--
+-- To seed MongoDB with sample assignments, run:
+--   node server/src/scripts/seedAssignments.js

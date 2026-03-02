@@ -1,0 +1,378 @@
+@use './variables' as v;
+@use './mixins' as m;
+
+// ── Panel (shared glassmorphic container) ──
+.panel {
+  @include m.panel;
+  padding: 0.85rem;
+  animation: rise-in 280ms ease both;
+
+  @include m.respond-up(v.$bp-sm) {
+    padding: 1.1rem;
+  }
+
+  &__title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    color: v.$color-ink;
+    letter-spacing: -0.01em;
+  }
+
+  &__subtitle {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: v.$color-brand-light;
+  }
+
+  &__mini-title {
+    margin-top: 0.75rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: v.$color-muted;
+  }
+
+  &__list {
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+    line-height: 1.45;
+    color: v.$color-ink-secondary;
+  }
+
+  &__header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  &__empty {
+    color: v.$color-muted;
+    line-height: 1.45;
+    font-size: 0.88rem;
+  }
+
+  &__error {
+    color: v.$color-danger;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.6rem 0.8rem;
+    background: rgba(239, 68, 68, 0.08);
+    border-radius: v.$radius-sm;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+  }
+
+  &__meta {
+    color: v.$color-muted;
+    font-size: 0.78rem;
+    font-family: v.$font-mono;
+  }
+
+  &__hint {
+    white-space: pre-wrap;
+    line-height: 1.55;
+    color: v.$color-ink-secondary;
+    font-size: 0.9rem;
+  }
+}
+
+// ── Assignment Cards ──
+.assignment-card {
+  @include m.touch-target;
+  @include m.glass-card;
+  @include m.gradient-border;
+  width: 100%;
+  padding: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all v.$transition-base;
+  animation: soft-fade 350ms ease both;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: v.$color-border-hover;
+    box-shadow: v.$shadow-card;
+
+    &::before {
+      opacity: 0.5;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid v.$color-brand;
+    outline-offset: 2px;
+  }
+
+  &--active {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: linear-gradient(160deg, rgba(99, 102, 241, 0.1) 0%, rgba(18, 24, 43, 0.8) 100%);
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.12);
+
+    &::before {
+      opacity: 0.7;
+    }
+  }
+
+  &__difficulty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-radius: 999px;
+    padding: 0.18rem 0.55rem;
+    margin-bottom: 0.35rem;
+
+    &--easy {
+      color: v.$color-emerald;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+
+    &--medium {
+      color: v.$color-amber;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    &--hard {
+      color: v.$color-rose;
+      background: rgba(251, 113, 133, 0.12);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+    }
+  }
+
+  &__title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+    color: v.$color-ink;
+  }
+
+  &__description {
+    color: v.$color-ink-secondary;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ── Data Viewer (Schema + Sample Rows) ──
+.data-viewer {
+  display: grid;
+  gap: 0.75rem;
+
+  @include m.scrollbar-dark;
+
+  &__table-card {
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-md;
+    overflow: hidden;
+    background: rgba(15, 19, 34, 0.5);
+  }
+
+  &__table-head {
+    background: rgba(99, 102, 241, 0.06);
+    border-bottom: 1px solid v.$color-border;
+    padding: 0.5rem 0.7rem;
+
+    h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: v.$color-brand-light;
+      font-family: v.$font-mono;
+    }
+  }
+
+  &__schema {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.55rem 0.7rem;
+  }
+
+  &__column {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    border-bottom: 1px dashed rgba(99, 115, 155, 0.12);
+    padding-bottom: 0.2rem;
+  }
+
+  &__column-name {
+    font-weight: 600;
+    color: v.$color-ink;
+  }
+
+  &__column-type {
+    color: v.$color-cyan;
+    font-family: v.$font-mono;
+    font-size: 0.75rem;
+  }
+
+  &__preview {
+    padding: 0 0.7rem 0.6rem;
+
+    h5 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: v.$color-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+  }
+}
+
+// ── SQL Editor Frame ──
+.editor-frame {
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  overflow: hidden;
+  transition: border-color v.$transition-base;
+
+  &:focus-within {
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.08);
+  }
+}
+
+// ── Results Table ──
+.table-wrap {
+  overflow: auto;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+
+  @include m.scrollbar-dark;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    min-width: 480px;
+    font-family: v.$font-mono;
+
+    th,
+    td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid v.$color-border;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      background: rgba(99, 102, 241, 0.06);
+      color: v.$color-brand-light;
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      position: sticky;
+      top: 0;
+    }
+
+    td {
+      color: v.$color-ink-secondary;
+    }
+
+    tbody tr {
+      transition: background v.$transition-fast;
+
+      &:hover {
+        background: rgba(99, 102, 241, 0.04);
+      }
+
+      &:nth-child(2n) {
+        background: rgba(15, 19, 34, 0.3);
+
+        &:hover {
+          background: rgba(99, 102, 241, 0.06);
+        }
+      }
+    }
+  }
+}
+
+// ── Buttons ──
+.button {
+  @include m.touch-target;
+  border: none;
+  border-radius: v.$radius-sm;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  background: v.$gradient-brand;
+  color: white;
+  transition: all v.$transition-fast;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+
+    &::after {
+      transform: translateX(100%);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--secondary {
+    background: linear-gradient(135deg, v.$color-cyan, #06b6d4);
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+  }
+}
+
+// ── Skeleton Loader ──
+.skeleton {
+  background: linear-gradient(90deg,
+      rgba(99, 115, 155, 0.08) 25%,
+      rgba(99, 115, 155, 0.15) 50%,
+      rgba(99, 115, 155, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: v.$radius-sm;
+
+  &--text {
+    height: 1rem;
+    width: 60%;
+  }
+
+  &--block {
+    height: 5rem;
+    width: 100%;
+  }
+}
